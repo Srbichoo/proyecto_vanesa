@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prover.COM</title>
+    <link rel="stylesheet" href="../static/color.css">
+    <link rel="icon" href="../static/imgprover/prover.png.png" type="image/png">
+</head>
+
+<body>
+
+    <img src="../static/imgprover/prover.png.png" alt="logo" class="logo">
+
+    <form action="/validar_login" method="POST">
+
+        <div class="formulario">
+            <label>Nombre:</label>
+            <input type="text" name="nombre" placeholder="ingresa tu nombre" required>
+        </div>
+
+        <div class="formulario">
+            <label>Identificación:</label>
+            <input type="text" name="cedula" placeholder="ingresa tu identificación" required>
+        </div>
+
+        <div class="formulario">
+            <label>Contraseña:</label>
+            <input type="password" name="password" placeholder="ingresa tu contraseña" required>
+        </div>
+
+        <button type="submit">Cargar</button>
+
+    </form>
+
+</body>
+</html>

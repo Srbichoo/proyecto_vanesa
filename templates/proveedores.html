@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Proveedores - Prover.COM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='color.css') }}">
+    <style>
+        table { border-collapse: collapse; width: 90%; margin: 30px auto; background: white; border-radius: 10px; overflow: hidden; }
+        th, td { padding: 12px 20px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #00ffff; color: #000; }
+        tr:hover { background-color: #f0f8ff; }
+        .btn-editar { background: #3779a2; color: white; padding: 6px 12px; border-radius: 6px; text-decoration: none; }
+        .btn-eliminar { background: #e74c3c; color: white; padding: 6px 12px; border-radius: 6px; text-decoration: none; }
+        form.agregar { width: 90%; margin: 30px auto; display: flex; gap: 10px; flex-wrap: wrap; }
+        form.agregar input { padding: 10px; border-radius: 8px; border: 2px solid #00ffff; flex: 1; min-width: 150px; }
+        form.agregar button { padding: 10px 20px; background: #00ffff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        h2 { color: white; text-align: center; margin-top: 30px; font-size: 2em; }
+        .volver { display: block; text-align: center; margin: 20px; color: #00ffff; font-size: 1.1em; }
+        input{
+            text-align: center;
+        }
+        
+    </style>
+    
+</head>
+<body>
+
+    <h2>🏭 Gestión de Proveedores</h2>
+
+    <!-- FORMULARIO AGREGAR -->
+    <form class="agregar" action="/agregar_proveedor" method="POST">
+        <input type="text" name="nombre"    placeholder="Nombre del proveedor" required>
+        <input type="text" name="telefono"  placeholder="Teléfono" required>
+        <input type="text" name="direccion" placeholder="Dirección" required>
+        <input type="text" name="productos" placeholder="Productos que suministra" required>
+        <button type="submit">➕ Agregar</button>
+    </form>
+
+    <!-- TABLA -->
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Dirección</th>
+                <th>Productos</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prov in lista %}
+            <tr>
+                <td>{{ prov["id"] }}</td>
+                <td>{{ prov["nombre"] }}</td>
+                <td>{{ prov["telefono"] }}</td>
+                <td>{{ prov["direccion"] }}</td>
+                <td>{{ prov["productos"] }}</td>
+                <td>
+                    <a href="/editar_proveedor/{{ prov['id'] }}" class="btn-editar">✏️ Editar</a>
+                    &nbsp;
+                    <a href="/eliminar_proveedor/{{ prov['id'] }}" class="btn-eliminar"
+                       onclick="return confirm('¿Seguro que deseas eliminar este proveedor?')">
+                       🗑️ Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/seleccion" class="volver">⬅ Volver al menú</a>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes - Prover.COM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='color.css') }}">
+    <style>
+        h2 { color: white; text-align: center; margin-top: 30px; font-size: 2em; }
+        .alerta { background: #e74c3c; color: white; text-align: center; padding: 15px; width: 60%; margin: 20px auto; border-radius: 10px; font-size: 1.1em; }
+        .ok { background: #2ecc71; color: white; text-align: center; padding: 15px; width: 60%; margin: 20px auto; border-radius: 10px; font-size: 1.1em; }
+        table { border-collapse: collapse; width: 70%; margin: 20px auto; background: white; border-radius: 10px; overflow: hidden; }
+        th, td { padding: 12px 20px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #e74c3c; color: white; }
+        tr:hover { background-color: #fff0f0; }
+        .cantidad-baja { color: #e74c3c; font-weight: bold; }
+        .volver { display: block; text-align: center; margin: 20px; color: #00ffff; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+
+    <h2>📊 Reporte de Stock</h2>
+
+    {% if poco_stock %}
+        <div class="alerta">
+            ⚠️ Hay {{ poco_stock|length }} medicamento(s) con poco stock (menos de 10 unidades)
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Medicamento</th>
+                    <th>Cantidad restante</th>
+                    <th>Precio</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for med in poco_stock %}
+                <tr>
+                    <td>{{ med["id"] }}</td>
+                    <td>{{ med["nombre"] }}</td>
+                    <td class="cantidad-baja">⚠️ {{ med["cantidad"] }} unidades</td>
+                    <td>${{ "%.2f"|format(med["precio"]) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <div class="ok">
+            ✅ ¡Todo bien! Todos los medicamentos tienen stock suficiente.
+        </div>
+    {% endif %}
+
+    <a href="/seleccion" class="volver">⬅ Volver al menú</a>
+
+</body>
+</html>
